@@ -70,7 +70,7 @@ public class AttributesSeserializer extends StdSerializer<Object> {
     items.stream()
         .filter(Attribute.class::isInstance)
         .map(Attribute.class::cast)
-        .forEach(attr -> result.computeIfAbsent(attr.getElementName(), _ -> new java.util.HashSet<>()).add(attr));
+        .forEach(attr -> result.computeIfAbsent(attr.getElementName(), k -> new java.util.HashSet<>()).add(attr));
     return result;
   }
 

@@ -192,8 +192,8 @@ public class CpmDocument implements StatementAction {
                 node.getEffectEdges().add(edge);
                 edge.setEffect(node);
             } else {
-                effectEdges.computeIfAbsent(effect, _ -> new HashMap<>())
-                        .computeIfAbsent(nodeKind, _ -> new ArrayList<>())
+                effectEdges.computeIfAbsent(effect, k -> new HashMap<>())
+                        .computeIfAbsent(nodeKind, k -> new ArrayList<>())
                         .add(edge);
             }
         } catch (NoSpecificKind ignored) {
@@ -210,8 +210,8 @@ public class CpmDocument implements StatementAction {
                 node.getCauseEdges().add(edge);
                 edge.setCause(node);
             } else {
-                causeEdges.computeIfAbsent(cause, _ -> new HashMap<>())
-                        .computeIfAbsent(nodeKind, _ -> new ArrayList<>())
+                causeEdges.computeIfAbsent(cause, k -> new HashMap<>())
+                        .computeIfAbsent(nodeKind, k -> new ArrayList<>())
                         .add(edge);
             }
         } catch (NoSpecificKind ignored) {
@@ -306,7 +306,7 @@ public class CpmDocument implements StatementAction {
     }
 
     private void addCompletelyNewNode(QualifiedName id, Kind kind, INode newNode) {
-        nodes.computeIfAbsent(id, _ -> new HashMap<>())
+        nodes.computeIfAbsent(id, k -> new HashMap<>())
                 .putIfAbsent(kind, newNode);
 
         processCauseAndEffectEdges(id, kind, newNode);
@@ -432,11 +432,11 @@ public class CpmDocument implements StatementAction {
         }
 
         for (IEdge edge : finalEdges) {
-            causeInfluences.computeIfAbsent(cause, _ -> new HashMap<>())
-                    .computeIfAbsent(effect, _ -> new ArrayList<>())
+            causeInfluences.computeIfAbsent(cause, k -> new HashMap<>())
+                    .computeIfAbsent(effect, k -> new ArrayList<>())
                     .add(edge);
-            effectInfluences.computeIfAbsent(effect, _ -> new HashMap<>())
-                    .computeIfAbsent(cause, _ -> new ArrayList<>())
+            effectInfluences.computeIfAbsent(effect, k -> new HashMap<>())
+                    .computeIfAbsent(cause, k -> new ArrayList<>())
                     .add(edge);
             edges.add(edge);
         }
@@ -687,8 +687,8 @@ public class CpmDocument implements StatementAction {
             return false;
         }
 
-        nodes.computeIfPresent(id, (_, kindNodeMap) -> {
-            kindNodeMap.computeIfPresent(kind, (_, _) -> null);
+        nodes.computeIfPresent(id, (nodeId, kindNodeMap) -> {
+            kindNodeMap.computeIfPresent(kind, (nodeKind, existingNode) -> null);
             return kindNodeMap.isEmpty() ? null : kindNodeMap;
         });
 
@@ -763,8 +763,8 @@ public class CpmDocument implements StatementAction {
                 .filter(e -> e.getKind() != Kind.PROV_INFLUENCE)
                 .toList();
 
-        documentEdges.computeIfAbsent(node.getId(), _ -> new HashMap<>())
-                .computeIfAbsent(node.getKind(), _ -> new ArrayList<>())
+        documentEdges.computeIfAbsent(node.getId(), k -> new HashMap<>())
+                .computeIfAbsent(node.getKind(), k -> new ArrayList<>())
                 .addAll(oldEdges);
 
         oldEdges.forEach(edge -> edgeSetter.accept(edge, null));
@@ -1285,9 +1285,9 @@ public class CpmDocument implements StatementAction {
         if (edge.getCause() != null) {
             edge.getCause().getCauseEdges().remove(edge);
         } else {
-            causeEdges.computeIfPresent(u.getCause(edge.getAnyRelation()), (_, nodeKindMap) -> {
+            causeEdges.computeIfPresent(u.getCause(edge.getAnyRelation()), (causeId, nodeKindMap) -> {
                 try {
-                    nodeKindMap.computeIfPresent(ProvUtilities2.getCauseKind(edge.getKind()), (_, edgeList) -> {
+                    nodeKindMap.computeIfPresent(ProvUtilities2.getCauseKind(edge.getKind()), (nodeKind, edgeList) -> {
                         edgeList.remove(edge);
                         return edgeList.isEmpty() ? null : edgeList;
                     });
@@ -1300,9 +1300,9 @@ public class CpmDocument implements StatementAction {
         if (edge.getEffect() != null) {
             edge.getEffect().getEffectEdges().remove(edge);
         } else {
-            effectEdges.computeIfPresent(u.getEffect(edge.getAnyRelation()), (_, nodeKindMap) -> {
+            effectEdges.computeIfPresent(u.getEffect(edge.getAnyRelation()), (effectId, nodeKindMap) -> {
                 try {
-                    nodeKindMap.computeIfPresent(ProvUtilities2.getEffectKind(edge.getKind()), (_, edgeList) -> {
+                    nodeKindMap.computeIfPresent(ProvUtilities2.getEffectKind(edge.getKind()), (nodeKind, edgeList) -> {
                         edgeList.remove(edge);
                         return edgeList.isEmpty() ? null : edgeList;
                     });
@@ -1313,12 +1313,12 @@ public class CpmDocument implements StatementAction {
         }
 
         if (Kind.PROV_INFLUENCE.equals(edge.getKind())) {
-            causeInfluences.computeIfPresent(u.getCause(edge.getAnyRelation()), (_, causeEdgeMap) -> {
-                causeEdgeMap.computeIfPresent(u.getEffect(edge.getAnyRelation()), (_, _) -> null);
+            causeInfluences.computeIfPresent(u.getCause(edge.getAnyRelation()), (causeId, causeEdgeMap) -> {
+                causeEdgeMap.computeIfPresent(u.getEffect(edge.getAnyRelation()), (effectId, influenceEdges) -> null);
                 return causeEdgeMap.isEmpty() ? null : causeEdgeMap;
             });
-            effectInfluences.computeIfPresent(u.getEffect(edge.getAnyRelation()), (_, effectEdgeMap) -> {
-                effectEdgeMap.computeIfPresent(u.getCause(edge.getAnyRelation()), (_, _) -> null);
+            effectInfluences.computeIfPresent(u.getEffect(edge.getAnyRelation()), (effectId, effectEdgeMap) -> {
+                effectEdgeMap.computeIfPresent(u.getCause(edge.getAnyRelation()), (causeId, influenceEdges) -> null);
                 return effectEdgeMap.isEmpty() ? null : effectEdgeMap;
             });
         }
