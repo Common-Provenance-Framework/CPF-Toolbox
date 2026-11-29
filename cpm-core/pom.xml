@@ -4,16 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>cz.muni.fi.cpm</groupId>
+        <groupId>org.commonprovenanceframework.cpm</groupId>
         <artifactId>cpm</artifactId>
         <version>2.5.0</version>
     </parent>
 
     <artifactId>cpm-core</artifactId>
+    <name>Common Provenance Model - Core</name>
 
     <properties>
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 

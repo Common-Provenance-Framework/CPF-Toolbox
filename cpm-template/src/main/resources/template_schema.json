@@ -1,6 +1,6 @@
 {
   "type": "object",
-  "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:TraversalInformation",
+  "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:TraversalInformation",
   "properties": {
     "prefixes": {
       "type": "object",
@@ -12,7 +12,7 @@
     },
     "mainActivity": {
       "type": "object",
-      "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:MainActivity",
+      "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:MainActivity",
       "required": true,
       "description": "The main activity of the traversal information part",
       "properties": {
@@ -50,7 +50,7 @@
           "description": "The identifiers of the backward connectors that are used by this activity",
           "items": {
             "type": "object",
-            "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:MainActivityUsed",
+            "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:MainActivityUsed",
             "properties": {
               "id": {
                 "type": "string",
@@ -87,7 +87,7 @@
       "description": "The backward connectors",
       "items": {
         "type": "object",
-        "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:BackwardConnector",
+        "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:BackwardConnector",
         "properties": {
           "id": {
             "type": "string",
@@ -137,7 +137,7 @@
           },
           "attributedTo": {
             "type": "object",
-            "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:ConnectorAttributed",
+            "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:ConnectorAttributed",
             "description": "The identifier of the agent t which this connector is attributed to",
             "properties": {
               "id": {
@@ -161,7 +161,7 @@
       "description": "The forward connectors",
       "items": {
         "type": "object",
-        "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:ForwardConnector",
+        "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:ForwardConnector",
         "properties": {
           "id": {
             "type": "string",
@@ -211,7 +211,7 @@
           },
           "attributedTo": {
             "type": "object",
-            "$ref": "urn:jsonschema:cz:muni:fi:cpm:template:schema:ConnectorAttributed",
+            "$ref": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:ConnectorAttributed",
             "description": "The identifier of the agent t which this connector is attributed to"
           },
           "specializationOf": {
@@ -227,7 +227,7 @@
       "description": "The sender agents",
       "items": {
         "type": "object",
-        "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:SenderAgent",
+        "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:SenderAgent",
         "properties": {
           "id": {
             "type": "string",
@@ -246,7 +246,7 @@
       "description": "The receiver agents",
       "items": {
         "type": "object",
-        "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:ReceiverAgent",
+        "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:ReceiverAgent",
         "properties": {
           "id": {
             "type": "string",
@@ -265,7 +265,7 @@
       "description": "The identifier entities",
       "items": {
         "type": "object",
-        "id": "urn:jsonschema:cz:muni:fi:cpm:template:schema:IdentifierEntity",
+        "id": "urn:jsonschema:org:commonprovenanceframework:cpm:template:schema:IdentifierEntity",
         "properties": {
           "id": {
             "type": "string",
