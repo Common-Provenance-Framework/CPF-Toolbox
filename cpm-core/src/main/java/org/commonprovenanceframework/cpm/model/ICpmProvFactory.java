@@ -197,7 +197,6 @@ public interface ICpmProvFactory {
      * Creates a new CPM backward connector entity.
      *
      * @param id the qualified name identifier for the backward connector
-     * @param attributes a collection of attributes to be assigned to the backward connector
      * @return a new {@link Entity} representing the CPM backward connector
      */
     Entity newCpmBackwardConnector(QualifiedName id);
@@ -224,7 +223,6 @@ public interface ICpmProvFactory {
      * @param id         the ID of the activity
      * @param startTime  the start time of the activity
      * @param endTime    the end time of the activity
-     * @param type       the type of the activity
      * @param attributes the attributes of the activity
      * @return a new Activity
      */
@@ -236,7 +234,6 @@ public interface ICpmProvFactory {
      * @param id         the ID of the activity
      * @param startTime  the start time of the activity
      * @param endTime    the end time of the activity
-     * @param type       the type of the activity
      * @return a new Activity
      */
     Activity newCpmMainActivity(QualifiedName id, XMLGregorianCalendar startTime, XMLGregorianCalendar endTime);
