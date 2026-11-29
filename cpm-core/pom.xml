@@ -10,6 +10,7 @@
     </parent>
 
     <artifactId>cpm-core</artifactId>
+    <name>Common Provenance Model - Core</name>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
