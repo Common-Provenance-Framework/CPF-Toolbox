@@ -1,6 +1,6 @@
 document
 prefix dct <http://purl.org/dc/terms/>
-prefix cpm <https://www.commonprovenancemodel.org/cpm-namespace-v1-0/>
+prefix cpm <https://www.commonprovenancemodel.org/ns/cpm#>
 prefix ex <test>
 bundle ex:bundle1
 

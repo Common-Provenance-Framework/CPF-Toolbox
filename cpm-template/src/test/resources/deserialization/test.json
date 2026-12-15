@@ -2,7 +2,7 @@
   "prefixes": {
     "ex": "test",
     "schema": "https://schema.org/",
-    "cpm": "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm": "https://www.commonprovenancemodel.org/ns/cpm#",
     "prov": "http://www.w3.org/ns/prov#"
   },
   "mainActivity": {

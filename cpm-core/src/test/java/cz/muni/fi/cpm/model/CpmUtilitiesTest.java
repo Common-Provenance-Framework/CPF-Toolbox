@@ -135,6 +135,38 @@ public class CpmUtilitiesTest {
     }
 
     @Test
+    public void hasCpmType_withCpmOntologyNamespace_returnsTrue() {
+        QualifiedName validQualifiedName = new QualifiedName(
+                "https://www.commonprovenancemodel.org/ns/cpm#",
+                CpmType.FORWARD_CONNECTOR.toString(),
+                CpmNamespaceConstants.CPM_PREFIX);
+
+        org.openprovenance.prov.model.QualifiedName id = pF.newQualifiedName("uri", "entity", "ex");
+        Attribute attribute = pF.newType(validQualifiedName, pF.getName().PROV_QUALIFIED_NAME);
+
+        Element element = pF.newEntity(id, Collections.singletonList(attribute));
+        INode node = cF.newNode(element);
+
+        assertTrue(CpmUtilities.hasCpmType(node, CpmType.FORWARD_CONNECTOR));
+    }
+
+    @Test
+    public void hasCpmType_withFormerNamespace_returnsFalse() {
+        QualifiedName validQualifiedName = new QualifiedName(
+                "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+                CpmType.FORWARD_CONNECTOR.toString(),
+                CpmNamespaceConstants.CPM_PREFIX);
+
+        org.openprovenance.prov.model.QualifiedName id = pF.newQualifiedName("uri", "entity", "ex");
+        Attribute attribute = pF.newType(validQualifiedName, pF.getName().PROV_QUALIFIED_NAME);
+
+        Element element = pF.newEntity(id, Collections.singletonList(attribute));
+        INode node = cF.newNode(element);
+
+        assertFalse(CpmUtilities.hasCpmType(node, CpmType.FORWARD_CONNECTOR));
+    }
+
+    @Test
     public void hasCpmType_withInvalidPrefix_returnsFalse() {
         QualifiedName validQualifiedName = new QualifiedName(
                 CpmNamespaceConstants.CPM_NS,

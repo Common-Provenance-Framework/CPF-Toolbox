@@ -342,7 +342,7 @@ One backward connector, one forward connector, one main activity:
 ```json
 {
   "prefix": {
-    "cpm": "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm": "https://www.commonprovenancemodel.org/ns/cpm#",
     "ex": "https://example.org/",
     "dct": "http://purl.org/dc/terms/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -413,7 +413,7 @@ A biobank receives a tissue sample and extracts two DNA aliquots. The template d
   "prefixes": {
     "gen": "https://biobank-gen.example.org/",
     "pbm": "https://w3id.org/2023/prov-biobank-model/",
-    "cpm": "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm": "https://www.commonprovenancemodel.org/ns/cpm#",
     "dct": "http://purl.org/dc/terms/"
   },
   "bundleName": "gen:bundle_dna_extraction_TS4420",
@@ -463,7 +463,7 @@ A biobank receives a tissue sample and extracts two DNA aliquots. The template d
 ```json
 {
   "prefix": {
-    "cpm": "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm": "https://www.commonprovenancemodel.org/ns/cpm#",
     "gen": "https://biobank-gen.example.org/",
     "dct": "http://purl.org/dc/terms/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
@@ -578,7 +578,7 @@ The traversal information template is used to generate the **traversal informati
   "prefixes": {
     "gen": "https://biobank-gen.example.org/",
     "pbm": "https://w3id.org/2023/prov-biobank-model/",
-    "cpm": "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm": "https://www.commonprovenancemodel.org/ns/cpm#",
     "dct": "http://purl.org/dc/terms/"
   },
   "bundleName": "gen:bundle_dna_extraction_TS4420",
@@ -869,7 +869,7 @@ After adding the domain-specific part to the DNA extraction backbone, the serial
 ```json
 {
   "prefix": {
-    "cpm": "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm": "https://www.commonprovenancemodel.org/ns/cpm#",
     "gen": "https://biobank-gen.example.org/",
     "dct": "http://purl.org/dc/terms/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",

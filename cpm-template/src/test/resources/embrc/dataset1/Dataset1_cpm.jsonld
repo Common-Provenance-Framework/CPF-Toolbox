@@ -1,7 +1,7 @@
 {
   "@context" : [ {
     "schema" : "https://schema.org/",
-    "cpm" : "https://www.commonprovenancemodel.org/cpm-namespace-v1-0/",
+    "cpm" : "https://www.commonprovenancemodel.org/ns/cpm#",
     "xsd" : "http://www.w3.org/2001/XMLSchema#",
     "orcid" : "https://orcid.org/",
     "obolibrary" : "http://purl.obolibrary.org/obo/",
