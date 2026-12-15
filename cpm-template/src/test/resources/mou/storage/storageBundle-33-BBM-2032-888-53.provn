@@ -2,7 +2,7 @@ document
 prefix dct <http://purl.org/dc/terms/>
 prefix pbm <http://commonprovenancemodel.org/ns/pbm/>
 prefix bbmri <http://www.bbmri.cz/schemas/biobank/data#>
-prefix cpm <https://www.commonprovenancemodel.org/cpm-namespace-v1-0/>
+prefix cpm <https://www.commonprovenancemodel.org/ns/cpm#>
 bundle bbmri:storageBundle-33-BBM:2032:888:53
 
 activity(bbmri:storage-33-BBM:2032:888:53,-,-,[prov:type = 'cpm:mainActivity', dct:hasPart = 'bbmri:transport-33-BBM:2032:888:53', dct:hasPart = 'bbmri:storageAct-33-BBM:2032:888:53'])
